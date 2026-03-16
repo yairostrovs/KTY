@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרויקט מאליה - הצעת מחיר</title>
+    <style>
+        :root {
+            --primary-purple: #8e44ad;
+            --secondary-purple: #9b59b6;
+            --accent-pink: #fd3d6b;
+            --light-pink: #fff0f3;
+            --bg-gray: #f8f9fa;
+            --text-dark: #2d3436;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .phone-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hero Section - תמונה 1 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), #ccc; /* מקום לתמונת הרקע של מאליה */
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-box {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .floating-details {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            width: 90%;
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .detail-item span { display: block; font-size: 12px; opacity: 0.9; }
+        .detail-item strong { font-size: 16px; }
+
+        /* כפתור יצירת קשר - תמונה 1 */
+        .contact-btn {
+            background: var(--accent-pink);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin: -25px 40px 20px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        /* כפתור סגול - תמונה 2 */
+        .main-category-btn {
+            background: var(--secondary-purple);
+            color: white;
+            padding: 18px;
+            margin: 10px 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* כרטיס טיסה - תמונה 2 */
+        .section-header {
+            margin: 20px 20px 10px;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card {
+            background: #fff;
+            margin: 10px 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #edf2f7;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .info-row:last-child { border: none; }
+
+        .luggage-tag {
+            background: #f8f0ff;
+            color: var(--primary-purple);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* מלונות - תמונה 3+4 */
+        .hotel-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+
+        .hotel-card h3 { margin: 0; color: var(--primary-purple); }
+        .stars { color: #f1c40f; }
+
+        .price-box {
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .price-usd { font-size: 32px; font-weight: 900; color: #2d3436; }
+        .price-ils { font-size: 18px; color: #38a169; font-weight: bold; }
+
+        /* מה כלול - תמונה 4 */
+        .included-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 20px;
+        }
+
+        .included-item {
+            background: white;
+            margin-bottom: 8px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-right: 4px solid #48bb78;
+        }
+
+        /* נציג אישי - תמונה 5 */
+        .rep-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 20px;
+            padding: 30px 20px;
+            border-radius: 25px;
+            color: white;
+            text-align: center;
+        }
+
+        .rep-icon { font-size: 50px; background: rgba(255,255,255,0.2); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; margin: 0 auto 15px; }
+
+        /* צמיד הטבות - תמונה 6+7 */
+        .wristband-section {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px dashed var(--accent-pink);
+            text-align: center;
+        }
+
+        .benefit-tag {
+            background: var(--light-pink);
+            color: var(--accent-pink);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 5px 0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* תנאי תשלום וביטול - תמונה 8+9 */
+        .policy-section {
+            background: #fff;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ffebeb;
+        }
+
+        .payment-milestone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: #f0fff4;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .cancel-step {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        /* כפתור הזמנה סופי - תמונה 9 */
+        .order-footer {
+            background: #27ae60;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .order-btn {
+            background: white;
+            color: #27ae60;
+            padding: 15px;
+            border-radius: 12px;
+            display: block;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    
+    <div class="hero">
+        <div class="logo-box"></div> <p style="margin: 0; opacity: 0.9;">הצעת מחיר אישית עבור</p>
+        <h1 style="margin: 5px 0; font-size: 38px;">רפאל קחטן</h1>
+        
+        <div class="floating-details">
+            <div class="detail-item">
+                <span>יעד</span>
+                <strong>מאליה - יוון</strong>
+            </div>
+            <div class="detail-item">
+                <span>נוסעים</span>
+                <strong>9</strong>
+            </div>
+            <div class="detail-item">
+                <span>תאריכים</span>
+                <strong>12 באוג' - 19 באוג'</strong>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="contact-btn">דברו איתנו עכשיו 📞</a>
+
+    <div class="main-category-btn">✈️ + 🏨 טיסה + מלון</div>
+
+    <div class="section-header">✈️ פרטי הטיסה</div>
+    <div class="card">
+        <div class="info-row">
+            <span>חברת תעופה הלוך</span>
+            <strong style="color: #2980b9;">ארקיע</strong>
+        </div>
+        <div class="info-row">
+            <span>חברת תעופה חזור</span>
+            <strong style="color: #2980b9;">ארקיע</strong>
+        </div>
+        <div class="info-row">
+            <span>המראה הלוך</span>
+            <strong style="color: #27ae60;">15:40</strong>
+        </div>
+        <div class="info-row">
+            <span>המראה חזור</span>
+            <strong style="color: #e67e22;">18:30</strong>
+        </div>
+        <div class="luggage-tag">
+            🧳 כבודה כלולה: מזוודה גדולה + תיק גב
+        </div>
+    </div>
+
+    <div class="section-header">🏨 אפשרויות לינה</div>
+    <div class="card">
+        <div class="hotel-card">
+            <h3>HERMES MALIA <span class="stars">★★★</span></h3>
+            <p>🏠 3 חדרים | 🍴 לינה בלבד</p>
+            <div class="price-box">
+                <span style="font-size: 14px; color: #666;">מחיר לאדם</span>
+                <div class="price-usd">USD 799</div>
+                <div class="price-ils">₪2573*</div>
+            </div>
+        </div>
+
+        <div class="hotel-card">
+            <h3>APOLO MALIA <span class="stars">★★★</span></h3>
+            <p>🏠 2 חדרים | 🍴 לינה בלבד</p>
+            <div class="price-box">
+                <span style="font-size: 14px; color: #666;">מחיר לאדם</span>
+                <div class="price-usd">USD 679</div>
+                <div class="price-ils">₪2186*</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header">✅ מה כלול בחבילה?</div>
+    <div class="included-list">
+        <div class="included-item">✈️ כרטיסי טיסה הלוך וחזור</div>
+        <div class="included-item">🏨 אירוח במלון</div>
+        <div class="included-item">🚐 העברות הלוך וחזור</div>
+        <div class="included-item" style="border-right-color: #f39c12;">🎁 אטרקציה במתנה! פארק מים / יום טיול</div>
+    </div>
+
+    <div class="rep-section">
+        <div class="rep-icon">👤</div>
+        <h2 style="margin: 0;">נציג אישי זמין במאליה - יוון</h2>
+        <p>אדם מבוגר ביעד שהוא כמו <strong>האח הגדול שלכם</strong> 🤝</p>
+        <p>הוא חי ומכיר כל פינה במאליה</p>
+        <div style="background: rgba(255,255,255,0.15); padding: 15px; border-radius: 15px; margin-top: 15px;">
+            ⚡ <strong>זמין איתכם 24/7</strong><br>
+            לכל בעיה, שאלה או המלצה - הוא פה בשבילכם!
+        </div>
+    </div>
+
+    <div class="wristband-section">
+        <div style="font-size: 40px;">🎟️</div>
+        <h2 style="color: var(--accent-pink); margin: 10px 0;">צמיד הטבות והנחות</h2>
+        <p>הצמיד הכי שווה במאליה - יוון!</p>
+        <div class="benefit-tag"><span>📉 הנחות משמעותיות</span> <span>5%-50%</span></div>
+        <div class="benefit-tag"><span>🍴 מסעדות</span> <span>מחיר חבר</span></div>
+        <div class="benefit-tag"><span>🎡 אטרקציות</span> <span>כניסות מוזלות</span></div>
+        <div class="benefit-tag"><span>🚌 הסעות ומסיבות</span> <span>ועוד המון!</span></div>
+    </div>
+
+    <div class="section-header">💰 תנאי תשלום</div>
+    <div class="policy-section">
+        <div class="payment-milestone">
+            ✅ <strong>במעמד ההזמנה:</strong> משלמים מקדמה של 400 ₪
+        </div>
+        <div class="payment-milestone">
+            ✅ <strong>יתרת התשלום:</strong> יש לשלם עד חודשיים לפני הנסיעה
+        </div>
+    </div>
+
+    <div class="section-header">⏰ תנאי ביטול</div>
+    <div class="policy-section" style="border-right: 4px solid var(--accent-pink);">
+        <div class="cancel-step">
+            <strong>מיום ההזמנה עד 60 ימי עסקים:</strong><br>
+            400 ₪ דמי ביטול לאדם.
+        </div>
+        <div class="cancel-step">
+            <strong>60-14 ימי עסקים לפני הטיסה:</strong><br>
+            50% מערך ההזמנה דמי ביטול לאדם.
+        </div>
+        <div class="cancel-step">
+            <strong>14-7 ימי עסקים לפני הטיסה:</strong><br>
+            80% מערך ההזמנה דמי ביטול לאדם.
+        </div>
+        <div class="cancel-step" style="border: none;">
+            <strong>פחות מ-7 ימי עסקים:</strong><br>
+            דמי ביטול מלאים (100%).
+        </div>
+    </div>
+
+    <div class="order-footer">
+        <div style="font-size: 40px;">🛒</div>
+        <h2 style="margin: 5px 0;">אני רוצה להזמין! 🎉</h2>
+        <p>לחץ על הכפתור ונחזור אליך תוך דקות</p>
+        <a href="#" class="order-btn">אני רוצה להזמין</a>
+        <p style="font-size: 12px; margin-top: 10px; opacity: 0.8;">ההודעה תישלח לצוות שלפר</p>
+    </div>
+
+    <div style="text-align: center; padding: 20px; color: #999; font-size: 13px;">
+        יש לך שאלות? נשמח לעזור!
+    </div>
+
+</div>
+
+</body>
+</html>
